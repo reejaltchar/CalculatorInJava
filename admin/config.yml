@@ -1,0 +1,76 @@
+backend:
+  name: git-gateway
+  branch: main # Branch to update (optional; defaults to master)
+
+# Uncomment below to enable drafts
+# publish_mode: editorial_workflow
+
+media_folder: "assets/images/uploads" # Media files will be stored in the repo under assets/images/uploads
+public_folder: "/assets/images/uploads" # The src attribute for uploaded media will begin with /assets/images/uploads
+
+collections:
+  - name: "blog" # Used in routes, e.g., /admin/collections/blog
+    label: "Blog" # Used in the UI
+    folder: "_posts" # The path to the folder where the documents are stored
+    create: true # Allow users to create new documents in this collection
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}" # Filename template, e.g., YYYY-MM-DD-title.md
+    fields: # The fields for each document, usually in front matter
+      - {label: "Layout", name: "layout", widget: "hidden", default: "single"}
+      - {label: "Title", name: "title", widget: "string"}
+      - {label: "Publish Date", name: "date", widget: "datetime"}
+      - {label: "Last Modified", name: "last_modified_at", widget: "datetime", required: false}
+      - {label: "Excerpt", name: "excerpt", widget: "text", required: false}
+      - {label: "Featured Image", name: "header", widget: "object", fields: [
+          {label: "Image", name: "image", widget: "image", required: false},
+          {label: "Teaser", name: "teaser", widget: "image", required: false},
+          {label: "Overlay Image", name: "overlay_image", widget: "image", required: false},
+          {label: "Overlay Filter", name: "overlay_filter", widget: "string", required: false, default: "0.5"},
+          {label: "Caption", name: "caption", widget: "string", required: false}
+        ], required: false}
+      - {label: "Categories", name: "categories", widget: "list", default: ["blog"], required: false}
+      - {label: "Tags", name: "tags", widget: "list", required: false}
+      - {label: "Author Profile", name: "author_profile", widget: "boolean", default: true}
+      - {label: "Read Time", name: "read_time", widget: "boolean", default: true}
+      - {label: "Comments", name: "comments", widget: "boolean", default: true}
+      - {label: "Share", name: "share", widget: "boolean", default: true}
+      - {label: "Related Posts", name: "related", widget: "boolean", default: true}
+      - {label: "Table of Contents", name: "toc", widget: "boolean", default: false}
+      - {label: "Table of Contents Sticky", name: "toc_sticky", widget: "boolean", default: false}
+      - {label: "Body", name: "body", widget: "markdown"}
+  
+  - name: "pages"
+    label: "Pages"
+    folder: "_pages"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - {label: "Layout", name: "layout", widget: "hidden", default: "single"}
+      - {label: "Title", name: "title", widget: "string"}
+      - {label: "Permalink", name: "permalink", widget: "string"}
+      - {label: "Excerpt", name: "excerpt", widget: "text", required: false}
+      - {label: "Author Profile", name: "author_profile", widget: "boolean", default: true}
+      - {label: "Header", name: "header", widget: "object", fields: [
+          {label: "Image", name: "image", widget: "image", required: false},
+          {label: "Overlay Image", name: "overlay_image", widget: "image", required: false},
+          {label: "Overlay Filter", name: "overlay_filter", widget: "string", required: false, default: "0.5"},
+          {label: "Caption", name: "caption", widget: "string", required: false}
+        ], required: false}
+      - {label: "Body", name: "body", widget: "markdown"}
+
+  - name: "config"
+    label: "Site Configuration"
+    files:
+      - label: "Site Settings"
+        name: "config"
+        file: "_config.yml"
+        fields:
+          - {label: "Site Title", name: "title", widget: "string"}
+          - {label: "Site Subtitle", name: "subtitle", widget: "string"}
+          - {label: "Site Description", name: "description", widget: "text"}
+          - {label: "Site URL", name: "url", widget: "string"}
+          - {label: "Base URL", name: "baseurl", widget: "string", required: false}
+          - {label: "Author Name", name: "author.name", widget: "string"}
+          - {label: "Author Bio", name: "author.bio", widget: "text"}
+          - {label: "Author Email", name: "author.email", widget: "string"}
+          - {label: "Author Location", name: "author.location", widget: "string"}
+          - {label: "Author Avatar", name: "author.avatar", widget: "image", required: false}

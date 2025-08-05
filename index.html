@@ -1,0 +1,37 @@
+---
+layout: home
+author_profile: true
+header:
+  overlay_color: "#000"
+  overlay_filter: "0.5"
+  overlay_image: /assets/images/splash.jpg
+  actions:
+    - label: "Read My Latest Posts"
+      url: "#latest-posts"
+excerpt: "Welcome to my blog where I share insights about technology, life, and everything in between."
+intro: 
+  - excerpt: 'This is a modern Jekyll blog powered by the Minimal Mistakes theme and managed with Netlify CMS for easy content creation.'
+feature_row:
+  - image_path: assets/images/unsplash-gallery-image-1-th.jpg
+    alt: "placeholder image 1"
+    title: "Technology"
+    excerpt: "Explore the latest in web development, programming, and tech trends."
+  - image_path: /assets/images/unsplash-gallery-image-2-th.jpg
+    alt: "placeholder image 2"
+    title: "Tutorials"
+    excerpt: "Step-by-step guides and tutorials to help you learn new skills."
+    url: "/categories/#tutorials"
+    btn_label: "Read More"
+    btn_class: "btn--primary"
+  - image_path: /assets/images/unsplash-gallery-image-3-th.jpg
+    title: "Personal"
+    excerpt: "Personal thoughts, experiences, and life lessons."
+---
+
+{% include feature_row id="intro" type="center" %}
+
+<div id="latest-posts">
+  <h2>Latest Posts</h2>
+</div>
+
+{% include feature_row %}

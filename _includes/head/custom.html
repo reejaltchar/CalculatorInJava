@@ -1,0 +1,44 @@
+<!-- Netlify Identity Widget -->
+<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+
+<!-- Additional meta tags for better SEO -->
+<meta name="robots" content="index, follow">
+<meta name="author" content="{{ site.author.name }}">
+<meta name="theme-color" content="#007acc">
+
+<!-- Open Graph tags for social sharing -->
+{% if page.header.overlay_image %}
+<meta property="og:image" content="{{ page.header.overlay_image | prepend: site.url }}">
+{% elsif page.header.teaser %}
+<meta property="og:image" content="{{ page.header.teaser | prepend: site.url }}">
+{% elsif site.og_image %}
+<meta property="og:image" content="{{ site.og_image | prepend: site.url }}">
+{% endif %}
+
+<!-- Twitter Card tags -->
+<meta name="twitter:card" content="summary_large_image">
+{% if site.twitter.username %}
+<meta name="twitter:site" content="@{{ site.twitter.username }}">
+<meta name="twitter:creator" content="@{{ site.twitter.username }}">
+{% endif %}
+
+<!-- Preconnect to external domains for performance -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<!-- Favicon -->
+<link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/images/apple-touch-icon.png' | relative_url }}">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/images/favicon-32x32.png' | relative_url }}">
+<link rel="icon" type="image/png" sizes="16x16" href="{{ '/assets/images/favicon-16x16.png' | relative_url }}">
+<link rel="manifest" href="{{ '/assets/images/site.webmanifest' | relative_url }}">
+
+<!-- Microsoft Clarity Analytics (optional - replace with your ID) -->
+<!--
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "YOUR_CLARITY_ID");
+</script>
+-->
